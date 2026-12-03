@@ -1,0 +1,60 @@
+{
+  "manifestVersion": 2,
+  "id": "discord",
+  "name": "Discord",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Discord notification channel for Hostpanel: staff get a message in a Discord channel, through a channel webhook, for the business events chosen in the admin panel.",
+  "type": "App",
+  "capabilities": ["endpoints", "notificationChannel"],
+  "api": {
+    "admin": [
+      { "method": "post", "path": "/test" }
+    ]
+  },
+  "category": "Notifications",
+  "color": "#5865F2",
+  "tags": ["discord", "chat", "notifications", "alerts", "webhook"],
+  "icon": "assets/icon.png",
+  "entryPoint": "Innovayse.Hostpanel.Plugins.Discord.Application.DiscordNotificationPlugin",
+  "sdkVersion": "1.0",
+  "license": "Proprietary",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-discord#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-discord/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Notifications",
+  "settings": [
+    { "key": "webhook_url", "label": "setting.webhookUrl", "type": "secret", "required": true, "description": "setting.webhookUrl.help" },
+    { "key": "username", "label": "setting.username", "type": "text", "required": false, "description": "setting.username.help", "placeholder": "Hostpanel" },
+    { "key": "message_template", "label": "setting.messageTemplate", "type": "textarea", "required": false, "default": "{text} {link}", "description": "setting.messageTemplate.help" }
+  ],
+  "locales": {
+    "en": {
+      "setting.webhookUrl": "Webhook URL",
+      "setting.webhookUrl.help": "The webhook URL of the Discord channel (Channel settings > Integrations > Webhooks > Copy Webhook URL), https://discord.com/api/webhooks/... It holds the webhook's secret token, so it is stored encrypted and never shown again or written to a log.",
+      "setting.username": "Posted as",
+      "setting.username.help": "Optional. The name the messages are posted under, up to 80 characters; Discord refuses a name that holds \"discord\" or \"clyde\". Blank uses the webhook's own name.",
+      "setting.messageTemplate": "Message",
+      "setting.messageTemplate.help": "The text of a message. {text} is the message the panel wrote, {number} the order, invoice or ticket number and {link} the admin panel link. Mentions never ping anyone. Blank sends {text} and {link}. Which events are sent is chosen in the admin panel under notification channels."
+    },
+    "ru": {
+      "setting.webhookUrl": "URL вебхука",
+      "setting.webhookUrl.help": "URL вебхука канала Discord (Настройки канала > Интеграция > Вебхуки > Копировать URL вебхука), https://discord.com/api/webhooks/... Он содержит секретный токен вебхука, поэтому хранится в зашифрованном виде, больше не показывается и не пишется в журнал.",
+      "setting.username": "Имя отправителя",
+      "setting.username.help": "Необязательно. Имя, под которым публикуются сообщения, до 80 символов; Discord не принимает имя, содержащее «discord» или «clyde». Пусто: используется имя самого вебхука.",
+      "setting.messageTemplate": "Сообщение",
+      "setting.messageTemplate.help": "Текст сообщения. {text} — сообщение, написанное панелью, {number} — номер заказа, счёта или тикета, {link} — ссылка в панель администратора. Упоминания никого не оповещают. Пусто: отправляются {text} и {link}. Какие события отправлять, выбирается в панели администратора в разделе каналов уведомлений."
+    },
+    "hy": {
+      "setting.webhookUrl": "Webhook-ի URL",
+      "setting.webhookUrl.help": "Discord ալիքի webhook-ի URL-ը (Ալիքի կարգավորումներ > Ինտեգրումներ > Webhooks > Copy Webhook URL), https://discord.com/api/webhooks/... Այն պարունակում է webhook-ի գաղտնի token-ը, ուստի պահվում է գաղտնագրված, այլևս չի ցուցադրվում և չի գրվում մատյանում։",
+      "setting.username": "Ուղարկողի անուն",
+      "setting.username.help": "Ոչ պարտադիր։ Անունը, որով հրապարակվում են հաղորդագրությունները, մինչև 80 նիշ. Discord-ը չի ընդունում «discord» կամ «clyde» պարունակող անուն։ Դատարկ դեպքում օգտագործվում է webhook-ի սեփական անունը։",
+      "setting.messageTemplate": "Հաղորդագրություն",
+      "setting.messageTemplate.help": "Հաղորդագրության տեքստը։ {text}՝ վահանակի գրած հաղորդագրությունը, {number}՝ պատվերի, հաշվի կամ տոմսի համարը, {link}՝ ադմին վահանակի հղումը։ Նշումները (mentions) ոչ ոքի չեն ծանուցում։ Դատարկ դեպքում ուղարկվում են {text}-ը և {link}-ը։ Որ իրադարձություններն ուղարկել, ընտրվում է ադմին վահանակի ծանուցումների ալիքների բաժնում։"
+    }
+  }
+}
