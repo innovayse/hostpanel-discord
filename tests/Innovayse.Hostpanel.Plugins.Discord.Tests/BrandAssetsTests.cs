@@ -16,9 +16,6 @@ public sealed partial class BrandAssetsTests
     /// </summary>
     private const string OfficialLogoDigest = "07006623188b6fd25b39ac45037d64716f8390197f3f6f2e25e16f7376d0ef39";
 
-    /// <summary>The number of paths of the official logo.</summary>
-    private const int OfficialPathCount = 1;
-
     /// <summary>The design sources that show the logo.</summary>
     private static readonly string[] DesignSources =
     [
@@ -77,7 +74,7 @@ public sealed partial class BrandAssetsTests
             root.Elements().Select(element => element.Name.LocalName).ToArray());
         Assert.Equal("Discord", root.Elements().First().Value);
         var paths = LogoPaths(iconPath);
-        Assert.Equal(OfficialPathCount, paths.Count);
+        Assert.Single(paths);
         Assert.Equal(OfficialLogoDigest, Digest(paths));
     }
 
