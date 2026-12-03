@@ -15,7 +15,7 @@
   "category": "Notifications",
   "color": "#5865F2",
   "tags": ["discord", "chat", "notifications", "alerts", "webhook"],
-  "icon": "assets/icon.png",
+  "icon": "assets/icon.svg",
   "entryPoint": "Innovayse.Hostpanel.Plugins.Discord.Application.DiscordNotificationPlugin",
   "sdkVersion": "1.0",
   "license": "Proprietary",
